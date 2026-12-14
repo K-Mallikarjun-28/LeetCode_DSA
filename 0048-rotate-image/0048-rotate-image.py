@@ -4,15 +4,13 @@ class Solution:
         Do not return anything, modify matrix in-place instead.
         """
         n: int = len(matrix)
-        rotated: list[list[int]] = [[0] * n for _ in range(n)]
 
         for row in range(n):
-            for col in range(n):
-                rotated[col][n - 1 - row] = matrix[row][col]
+            for col in range(row + 1, n):
+                matrix[row][col], matrix[col][row] = matrix[col][row], matrix[row][col]
 
         for row in range(n):
-            for col in range(n):
-                matrix[row][col] = rotated[row][col]
+            matrix[row].reverse()
 
 
 def print_row(row: list[int]) -> None:
