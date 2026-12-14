@@ -1,19 +1,15 @@
 class Solution:
     def rearrangeArray(self, nums: list[int]) -> list[int]:
-        n = len(nums)
-        positives: list[int] = []
-        negatives: list[int] = []
+        result: list[int] = [0] * len(nums)
+        pos_idx: int = 0
+        neg_idx: int = 1
 
         for value in nums:
             if value > 0:
-                positives.append(value)
+                result[pos_idx] = value
+                pos_idx += 2
             else:
-                negatives.append(value)
-
-        result: list[int] = [0] * n
-
-        for i in range(n // 2):
-            result[2 * i] = positives[i]
-            result[2 * i + 1] = negatives[i]
+                result[neg_idx] = value
+                neg_idx += 2
 
         return result
